@@ -1,5 +1,5 @@
 import * as fs from "fs"
-import { part1, part2, parseInput, exampleInputPart1, exampleInputPart2, manhattanDistance } from './solution'
+import { part1, part2, findRedTiles, exampleInputPart1, exampleInputPart2, manhattanDistance } from './solution'
 
 const input = fs.readFileSync(`${__dirname}/input.txt`, 'utf-8');
 
@@ -16,13 +16,13 @@ describe('Day09Test tests', () => {
   describe('parseInput', () => {
     describe('exampleInput', () => {
       it('should find 8 redTileLocations', () => {
-        const grid = parseInput(exampleInputPart1)
+        const grid = findRedTiles(exampleInputPart1)
         expect(grid).toHaveLength(8)
       })
     })
     describe('input', () => {
       it('should find 496 redTileLocations', () => {
-        expect(parseInput(input)).toHaveLength(496)
+        expect(findRedTiles(input)).toHaveLength(496)
       })
     })
   })
@@ -45,7 +45,7 @@ describe('Day09Test tests', () => {
       })
     })
     describe('real input', () => {
-      it.skip('part2 should be...', () => {
+      it('part2 should be...', () => {
         expect(part2(input)).toBe(null)
       })
     })
