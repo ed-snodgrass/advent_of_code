@@ -8,6 +8,8 @@ import {
   Machine,
   configureMachineLights,
   flipTheBits,
+  configureMachineJoltages,
+  add,
 } from './solution'
 
 const input = fs.readFileSync(`${__dirname}/input.txt`, 'utf-8')
@@ -90,13 +92,57 @@ describe('Day10Test tests', () => {
     })
   })
   describe('part2', () => {
+    describe('add', () => {
+      describe('adding 0101 to 0123', () => {
+        it('should return 02224', () => {
+          expect(add([0, 1, 2, 3], [0, 1, 0, 1])).toStrictEqual([0, 2, 2, 4])
+        })
+      })
+    })
+    describe('configureMachineJoltages', () => {
+      let machines: Machine[]
+      beforeEach(() => {
+        machines = parseInput(exampleInputPart1)
+      })
+      describe('exampleInput', () => {
+        describe('when configuring the first machine', () => {
+          it('should take 10 button presses', () => {
+            expect(configureMachineJoltages(machines[0])).toBe(10)
+          })
+        })
+        describe('when configuring the second machine', () => {
+          it('should take 12 button presses', () => {
+            expect(configureMachineJoltages(machines[1])).toBe(12)
+          })
+        })
+        describe('when configuring the third machine', () => {
+          it('should take 11 button presses', () => {
+            expect(configureMachineJoltages(machines[2])).toBe(11)
+          })
+        })
+      })
+      describe.skip("from the real input", () => {
+        describe('when configuring the first machine', () => {
+          beforeEach(() => {
+
+            machines = parseInput(
+              `[.#...#...#] (3,5,7,8) (0,3,4) (0,1,2,3,4,7,9) (0,1,3,4,6,7,9) (1,4,5,6,8) (0,1,6,9) (0,2,3,4,5,7,8,9) (1,2,5,6,7,9) (0,2,3,5,6,7,8,9) (0,2,3,4,5,7,8) {46,36,54,60,41,78,47,75,59,57}`,
+            )
+          })
+
+          it('should take 10 button presses', () => {
+            expect(configureMachineJoltages(machines[0])).toBe(10)
+          })
+        })
+      })
+    })
     describe('example input', () => {
-      it.skip('part2 should be...', () => {
-        expect(part2(exampleInputPart2)).toBe(null)
+      it('part2 should be 33', () => {
+        expect(part2(exampleInputPart2)).toBe(33)
       })
     })
     describe('real input', () => {
-      it.skip('part2 should be...', () => {
+      it('part2 should be...', () => {
         expect(part2(input)).toBe(null)
       })
     })
