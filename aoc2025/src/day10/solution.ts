@@ -29,7 +29,7 @@ export const parseInput = (rawInput: string) => {
   return machines
 }
 
-function findMinimumCombinations(
+function findMinimumPressesForLights(
   availableButtons: number[][],
   target: number[],
 ): { minSteps: number; combination: number[][] } | null {
@@ -109,23 +109,79 @@ export const buildButtons = (buttonWiringSchematics: number[][], lightDiagramLen
 }
 
 export const configureMachineLights = (machine: Machine) => {
-  // console.log(machine)
   const target = lightToBits(machine.indicatorLightDiagram)
-  // console.log(target)
   const buttons = buildButtons(machine.buttonWiringSchematics, target.length)
   // console.log(buttons)
-  return findMinimumCombinations(buttons, target).minSteps
+  return findMinimumPressesForLights(buttons, target).minSteps
 }
 
 export const part1 = (rawInput: string): number => {
   const machines: Machine[] = parseInput(rawInput)
-  return machines.map((configureMachineLights)).reduce((acc, currentValue) => acc + currentValue, 0)
+  return machines.map(configureMachineLights).reduce((acc, currentValue) => acc + currentValue, 0)
+}
+export function add(start: number[], buttonValues: number[]): number[] {
+  const newValues = [...start]
+  buttonValues.forEach((buttonValue, index) => {
+    newValues[index] += buttonValue
+  })
+  return newValues
 }
 
+function findMinimumPressesForJoltages(
+  availableButtons: number[][],
+  target: number[],
+): { minSteps: number; combination: number[][] } | null {
+  console.time(target.toString())
+  const arrayLength = target.length
+  const startState = new Array(arrayLength).fill(0)
+
+  const arrayToKey = (arr: number[]): string => arr.join('_')
+
+  if (arrayToKey(startState) === arrayToKey(target)) {
+    return { minSteps: 0, combination: [] }
+  }
+
+  const queue: [number[], number[][]][] = [[startState, []]]
+  const visited = new Set<string>([arrayToKey(startState)])
+
+  console.time('processButton')
+  while (queue.length > 0) {
+    const [currentState, pathTaken] = queue.shift()!
+
+    for (const button of availableButtons) {
+      const newState = add(currentState, button)
+      const newKey = arrayToKey(newState)
+
+      if (newKey === arrayToKey(target)) {
+        console.timeEnd(target.toString())
+        return {
+          minSteps: pathTaken.length + 1,
+          combination: [...pathTaken, button],
+        }
+      }
+      if (!visited.has(newKey)) {
+        visited.add(newKey)
+        queue.push([newState, [...pathTaken, button]])
+      }
+    }
+  }
+  console.timeEnd('processButton')
+
+  return null
+}
+
+export const configureMachineJoltages = (machine: Machine) => {
+  // console.log(machine.joltageRequirements)
+  console.time('configureMachineJoltages')
+  const target = machine.joltageRequirements
+  const buttons = buildButtons(machine.buttonWiringSchematics, target.length)
+  // console.log(buttons)
+  console.timeEnd('configureMachineJoltages')
+  return findMinimumPressesForJoltages(buttons, target).minSteps
+}
 export const part2 = (rawInput: string): number => {
   const machines: Machine[] = parseInput(rawInput)
-
-  return -1
+  return machines.map(configureMachineJoltages).reduce((acc, currentValue) => acc + currentValue, 0)
 }
 
 export const exampleInputPart1 = `[.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}
@@ -134,4 +190,3 @@ export const exampleInputPart1 = `[.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,
 `
 
 export const exampleInputPart2 = exampleInputPart1
-
