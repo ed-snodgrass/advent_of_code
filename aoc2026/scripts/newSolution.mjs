@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const arg = process.argv[2];
@@ -17,9 +17,23 @@ const targetDir = join("src", dayDir);
 const files = [
   ["solution.ts", "solution.ts"],
   ["test.ts", `${dayDir}.test.ts`],
+  ["index.ts", "index.ts"],
 ];
 
 mkdirSync(targetDir, { recursive: true });
+
+// aocrunner's own `aocrunner day` only creates index.ts/README.md when the
+// day directory doesn't exist yet. Since this script creates it first, we
+// have to replicate that part of its setup ourselves.
+const readmePath = join(targetDir, "README.md");
+if (!existsSync(readmePath)) {
+  const { year } = JSON.parse(readFileSync(".aocrunner.json", "utf8"));
+  writeFileSync(
+    readmePath,
+    `# 🎄 Advent of Code ${year} - day ${day} 🎄\n\n## Info\n\nTask description: [link](https://adventofcode.com/${year}/day/${day})\n\n## Notes\n\n...\n`
+  );
+  console.log(`Created ${readmePath}`);
+}
 
 for (const [templateName, targetName] of files) {
   const source = join(templateDir, templateName);
