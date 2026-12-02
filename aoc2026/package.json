@@ -8,7 +8,7 @@
     "build": "aocrunner build",
     "format": "prettier -w src",
     "update:readme": "aocrunner update:readme",
-    "test": "jest --verbose"
+    "test": "sh -c 'if [ -n \"$1\" ]; then jest --verbose \"day$(printf %02d \"$1\")\"; else jest --verbose; fi' --"
   },
   "keywords": [
     "aoc"
@@ -16,14 +16,14 @@
   "author": "Ed Snodgrass",
   "license": "ISC",
   "devDependencies": {
-    "@types/jest": "^30.0.0",
+    "@types/jest": "^29.5.14",
     "@types/node": "^16.11.6",
     "aocrunner": "^1.10.0",
+    "jest": "^29.7.0",
     "prettier": "^2.8.0",
     "ts-jest": "^29.4.5",
     "ts-node": "^10.9.2"
   },
-  "dependencies": {},
   "engines": {
     "node": ">=16.13.0"
   }
