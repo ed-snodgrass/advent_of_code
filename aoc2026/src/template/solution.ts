@@ -1,0 +1,18 @@
+
+export const parseInput = (rawInput: string): Rotation[] => {
+  const lines = rawInput.trim().split('\n')
+
+  return lines
+}
+
+export const part1 = (rawInput: string): number => {
+  const input = parseInput(rawInput)
+  return
+}
+
+export const part2 = (rawInput: string): number => {
+  const input = parseInput(rawInput)
+  return
+}
+
+export const exampleInputPart1 = ``
