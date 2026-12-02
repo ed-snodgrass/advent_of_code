@@ -10,20 +10,31 @@ if (!arg || Number.isNaN(day) || day < 1) {
 }
 
 const dayDir = `day${String(day).padStart(2, "0")}`; // 1 -> day01, 12 -> day12
-const source = join("src", "template", "solution.ts");
+const templateDir = join("src", "template");
 const targetDir = join("src", dayDir);
-const target = join(targetDir, "solution.ts");
 
-if (!existsSync(source)) {
-  console.error(`Template not found: ${source}`);
-  process.exit(1);
-}
-
-if (existsSync(target)) {
-  console.error(`${target} already exists, not overwriting.`);
-  process.exit(0);
-}
+// template file -> file name in the day folder
+const files = [
+  ["solution.ts", "solution.ts"],
+  ["test.ts", `${dayDir}.test.ts`],
+];
 
 mkdirSync(targetDir, { recursive: true });
-copyFileSync(source, target);
-console.log(`Created ${target}`);
+
+for (const [templateName, targetName] of files) {
+  const source = join(templateDir, templateName);
+  const target = join(targetDir, targetName);
+
+  if (!existsSync(source)) {
+    console.warn(`Template not found: ${source}, skipping.`);
+    continue;
+  }
+
+  if (existsSync(target)) {
+    console.log(`${target} already exists, skipping.`);
+    continue;
+  }
+
+  copyFileSync(source, target);
+  console.log(`Created ${target}`);
+}

@@ -16,3 +16,4 @@ export const part2 = (rawInput: string): number => {
 }
 
 export const exampleInputPart1 = ``
+export const exampleInputPart2 = ``
