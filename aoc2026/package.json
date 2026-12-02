@@ -8,7 +8,8 @@
     "build": "aocrunner build",
     "format": "prettier -w src",
     "update:readme": "aocrunner update:readme",
-    "test": "sh -c 'if [ -n \"$1\" ]; then jest --verbose \"day$(printf %02d \"$1\")\"; else jest --verbose; fi' --"
+    "test": "sh -c 'if [ -n \"$1\" ]; then jest --verbose \"day$(printf %02d \"$1\")\"; else jest --verbose; fi' --",
+    "test:watch": "sh -c 'if [ -n \"$1\" ]; then jest --verbose --watchAll \"day$(printf %02d \"$1\")\"; else jest --verbose --watchAll; fi' --"
   },
   "keywords": [
     "aoc"
