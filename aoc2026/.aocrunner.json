@@ -6,9 +6,9 @@
     {
       "part1": {
         "solved": false,
-        "result": null,
+        "result": "273992372",
         "attempts": [],
-        "time": null
+        "time": 0.756459
       },
       "part2": {
         "solved": false,

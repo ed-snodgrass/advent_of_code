@@ -1,13 +1,24 @@
+export const parseInput = (rawInput: string): number[] => {
+  return rawInput.split('\n').map(line => +line)
+}
 
-export const parseInput = (rawInput: string): any => {
-  const lines = rawInput.trim().split('\n')
+export const findThreeMostCommonIds = (input: number[]) => {
+  const counts = input.reduce((acc, item) => {
+    return acc.set(item, (acc.get(item) || 0) + 1)
+  }, new Map<number, number>())
 
-  return lines
+  return Array.from(counts.entries())
+    .sort(([, countA], [, countB]) => countB - countA)
+    .slice(0, 3)
+    .map(([item]) => item)
 }
 
 export const part1 = (rawInput: string): any => {
   const input = parseInput(rawInput)
-  return
+  const threeMostCommonIds = findThreeMostCommonIds(input)
+  return threeMostCommonIds.reduce((acc, item) => {
+    return acc * item
+  }, 1)
 }
 
 export const part2 = (rawInput: string): any => {
