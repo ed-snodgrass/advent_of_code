@@ -1,5 +1,5 @@
 import * as fs from "fs"
-import { part1, part2, exampleInputPart1, exampleInputPart2 } from './solution'
+import { parseInput, part1, part2, exampleInputPart1, exampleInputPart2 } from './solution'
 
 const input = fs.readFileSync(`${__dirname}/input.txt`, 'utf-8');
 
