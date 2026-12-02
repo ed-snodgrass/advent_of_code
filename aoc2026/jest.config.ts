@@ -6,5 +6,6 @@ const jestConfig: JestConfigWithTsJest = {
   transform: {
     "^.+.tsx?$": ["ts-jest",{}],
   },
+  roots: ["<rootDir>/src"],
 }
 export default jestConfig
