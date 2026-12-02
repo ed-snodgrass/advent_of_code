@@ -13,6 +13,18 @@ export const findThreeMostCommonIds = (input: number[]) => {
     .map(([item]) => item)
 }
 
+
+export const findThreeLeastCommonIds = (input: number[]) => {
+  const counts = input.reduce((acc, item) => {
+    return acc.set(item, (acc.get(item) || 0) + 1)
+  }, new Map<number, number>())
+
+  return Array.from(counts.entries())
+    .sort(([, countA], [, countB]) => countA - countB)
+    .slice(0, 3)
+    .map(([item]) => item)
+}
+
 export const part1 = (rawInput: string): any => {
   const input = parseInput(rawInput)
   const threeMostCommonIds = findThreeMostCommonIds(input)
@@ -23,7 +35,10 @@ export const part1 = (rawInput: string): any => {
 
 export const part2 = (rawInput: string): any => {
   const input = parseInput(rawInput)
-  return
+  const threeLeastCommonIds = findThreeLeastCommonIds(input)
+  return threeLeastCommonIds.reduce((acc, item) => {
+    return acc * item
+  }, 1)
 }
 
 export const exampleInputPart1 = `57
@@ -48,4 +63,4 @@ export const exampleInputPart1 = `57
 43
 76`
 
-export const exampleInputPart2 = ``
+export const exampleInputPart2 = exampleInputPart1

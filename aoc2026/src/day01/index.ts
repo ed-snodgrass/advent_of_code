@@ -16,10 +16,10 @@ run({
   },
   part2: {
     tests: [
-      // {
-      //   input: ``,
-      //   expected: "",
-      // },
+      {
+        input: exampleInputPart2,
+        expected: 193050,
+      },
     ],
     solution: part2,
   },
