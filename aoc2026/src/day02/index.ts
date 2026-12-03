@@ -7,10 +7,22 @@ import {part1, part2, exampleInputPart1, exampleInputPart2} from "./solution.js"
 run({
   part1: {
     tests: [
-      // {
-      //   input: ``,
-      //   expected: "",
-      // },
+      {
+        input: `obbvb`,
+        expected: 16,
+      },
+      {
+        input: `roygbv`,
+        expected: 11,
+      },
+      {
+        input: `vbgyor`,
+        expected: 30,
+      },
+      {
+        input: `vvvvvv`,
+        expected: 35,
+      },
     ],
     solution: part1,
   },
