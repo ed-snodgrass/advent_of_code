@@ -5,15 +5,52 @@ const input = fs.readFileSync(`${__dirname}/input.txt`, 'utf-8');
 
 describe('Day03 tests', () => {
   describe('part1', () => {
-
     describe('example input', () => {
-      it('part1 should be...', () => {
-        expect(part1(exampleInputPart1)).toBe(null)
+      it('part1 should find 1 square for these', () => {
+        expect(part1(exampleInputPart1)).toBe(1)
+        expect(part1(`.#..#
+.....
+.....
+.#..#
+.....`)).toBe(1)
+        expect(part1(`.....
+.....
+.##..
+.##..
+.....`)).toBe(1)
+        expect(part1(`#.###
+.##.#
+##.##
+.#.#.
+.##.#`)).toBe(1)
+      })
+      it('part1 should find 1 square for these', () => {
+        expect(part1(`#..#
+.##.
+.##.
+#..#`)).toBe(2)
+        expect(part1(`#...#
+.....
+..#.#
+.....
+#.#.#`)).toBe(2)
+        expect(part1(`#...#..
+.......
+..#...#
+.......
+#...#..
+.......
+..#...#`)).toBe(2)
+        expect(part1(`.##..
+.##.#
+.....
+#.##.
+..##.`)).toBe(2)
       })
     })
-    describe.skip('real input', () => {
+    describe('real input', () => {
       it('part1 should be...', () => {
-        expect(part1(input)).toBe(null)
+        expect(part1(input)).toBe(384)
       })
     })
   })
