@@ -28,10 +28,22 @@ run({
   },
   part2: {
     tests: [
-      // {
-      //   input: ``,
-      //   expected: "",
-      // },
+      {
+        input: `rybryb`,
+        expected: 32,
+      },
+      {
+        input: `vrvbvg`,
+        expected: 33,
+      },
+      {
+        input: `groovyyoyo`,
+        expected: 55,
+      },
+      {
+        input: `roygbvroygbvroygbv`,
+        expected: 103,
+      },
     ],
     solution: part2,
   },

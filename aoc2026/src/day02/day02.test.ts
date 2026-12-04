@@ -1,9 +1,7 @@
 import * as fs from "fs"
-import { parseInput, part1, part2, distance, exampleInputPart1, exampleInputPart2 } from './solution'
+import { nodes, parseInput, part1, part2, distance, exampleInputPart1, exampleInputPart2, reorder } from './solution'
 
 const input = fs.readFileSync(`${__dirname}/input.txt`, 'utf-8');
-
-
 
 describe('Day02 tests', () => {
   test('parseInput',() => {
@@ -48,15 +46,24 @@ describe('Day02 tests', () => {
       })
     })
   })
-  describe.skip('part2', () => {
+  describe('part2', () => {
+    test('reorder', () => {
+      expect(reorder('rybryb'.split(''))).toEqual('rrbbyy'.split(''))
+      expect(reorder('vrvbvg'.split(''))).toEqual('rvvvbg'.split(''))
+      expect(reorder('groovyyoyo'.split(''))).toEqual('rvgyyyoooo'.split(''))
+      expect(reorder('roygbvroygbvroygbv'.split(''))).toEqual('rrrvvvbbbgggyyyooo'.split(''))
+    })
     describe('example input', () => {
       it('part2 should be...', () => {
-        expect(part2(exampleInputPart2)).toBe(null)
+        expect(part2('rybryb')).toBe(32)
+        expect(part2('vrvbvg')).toBe(33)
+        expect(part2('groovyyoyo')).toBe(55)
+        expect(part2('roygbvroygbvroygbv')).toBe(103)
       })
     })
-    describe.skip('real input', () => {
+    describe('real input', () => {
       it('part2 should be...', () => {
-        expect(part2(input)).toBe(null)
+        expect(part2(input)).toBe(5539)
       })
     })
   })
