@@ -8,14 +8,7 @@ export const parseInput = (rawInput: string): any => {
 export const part1 = (rawInput: string): any => {
   const grid: string[][] = parseInput(rawInput)
 
-  const treeLocations: string[] = grid.flatMap((row, rowIndex) => {
-    return [...row].flatMap((column, colIndex) => {
-      if (grid[rowIndex][colIndex] === '#') {
-        return `${colIndex},${rowIndex}`
-      }
-      return []
-    })
-  })
+  const treeLocations = findTreeLocations(grid)
 
   let squares:string[][] = []
 
@@ -57,6 +50,18 @@ export const part1 = (rawInput: string): any => {
   return squares.length
 }
 
+export function findTreeLocations(grid: string[][]) {
+  const treeLocations: string[] = grid.flatMap((row, rowIndex) => {
+    return [...row].flatMap((column, colIndex) => {
+      if (grid[rowIndex][colIndex] === '#') {
+        return `${colIndex},${rowIndex}`
+      }
+      return []
+    })
+  })
+  return treeLocations
+}
+
 export const part2 = (rawInput: string): any => {
   const input = parseInput(rawInput)
   return
@@ -67,4 +72,53 @@ export const exampleInputPart1 = `#...#
 .....
 .....
 #...#`
-export const exampleInputPart2 = ``
+export const exampleInputPart2 = exampleInputPart1
+
+export const exampleInputPart2_1_1 = `.#...
+....#
+.....
+#....
+...#.`
+export const exampleInputPart2_1_2 = `.#...
+....#
+.....
+#....
+...#.`
+export const exampleInputPart2_1_3 = `..#..
+.....
+#...#
+.....
+..#..`
+export const exampleInputPart2_1_4 = `....#..
+.......
+#......
+.......
+......#
+.......
+..#....`
+export const exampleInputPart2_6_1 = `#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#`
+export const exampleInputPart2_6_2 = `..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..`
+export const exampleInputPart2_5_1 = `#.###
+.##.#
+##.##
+.#.#.
+.##.#`
+export const exampleInputPart2_196_1 = `#######
+#######
+#######
+#######
+#######
+#######
+#######`
