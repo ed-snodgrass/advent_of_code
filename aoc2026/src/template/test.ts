@@ -3,7 +3,7 @@ import { parseInput, part1, part2, exampleInputPart1, exampleInputPart2 } from '
 
 const input = fs.readFileSync(`${__dirname}/input.txt`, 'utf-8');
 
-describe('Day01 tests', () => {
+describe('DayXX tests', () => {
   describe('part1', () => {
 
     describe('example input', () => {
