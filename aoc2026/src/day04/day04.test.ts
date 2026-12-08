@@ -1,14 +1,17 @@
-import * as fs from "fs"
-import { parseInput, part1, part2, exampleInputPart1, exampleInputPart2 } from './solution'
+import * as fs from 'fs'
+import { exampleInputPart1, exampleInputPart2, part1, part2, findInstructionForBarcode } from './solution'
 
 const input = fs.readFileSync(`${__dirname}/input.txt`, 'utf-8');
 
-export function findInstructionForBarcode(barcode: string) {
-  return ''
-}
-
 describe('Day04 tests', () => {
   describe('findInstructionForBarcode', () => {
+    describe('invalid instructions', () => {
+      describe('for g??bb', () => {
+        it('should find instruction...', () => {
+          expect(findInstructionForBarcode('g??bb')).toBe('gggbb')
+        })
+      })
+    })
     describe('for rgbrgbrgbr', () => {
       it('should find instruction...', () => {
         expect(findInstructionForBarcode('rgbrgbrgbr')).toBe('rgb')
@@ -21,7 +24,7 @@ describe('Day04 tests', () => {
     })
     describe('for o??v???y', () => {
       it('should find instruction...', () => {
-        expect(findInstructionForBarcode('o??v???y')).toBe('ovyvo')
+        expect(findInstructionForBarcode('o??v???y')).toBe('ooyvo')
       })
     })
     describe('for ??bg?v??', () => {
@@ -46,9 +49,13 @@ describe('Day04 tests', () => {
         expect(part1(exampleInputPart1)).toBe(16)
       })
     })
-    describe.skip('real input', () => {
+    describe('real input', () => {
+      it('part1 should be greater than 7142', () => {
+        expect(part1(input)).toBeGreaterThan(7142)
+      })
+
       it('part1 should be...', () => {
-        expect(part1(input)).toBe(null)
+        expect(part1(input)).toBe(7973)
       })
     })
   })
