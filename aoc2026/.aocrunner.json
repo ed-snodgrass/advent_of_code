@@ -52,13 +52,13 @@
         "attempts": [
           "7142"
         ],
-        "time": 3.864083
+        "time": 3.676292
       },
       "part2": {
-        "solved": false,
-        "result": null,
+        "solved": true,
+        "result": "1919",
         "attempts": [],
-        "time": null
+        "time": 8.156166
       }
     },
     {

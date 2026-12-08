@@ -5,11 +5,11 @@ export const parseInput = (rawInput: string): string[] => {
 
 export function findInstructionForBarcode(barcode: string) {
   const chars = [...barcode]
-  const uniqueChars = Array.from(new Set(chars.filter(char => char !== '?')))
   const fallback = chars.find((char) => char !== '?')
   if (fallback === undefined) return 'r'
 
   if (!chars.includes('?')) {
+    const uniqueChars = Array.from(new Set(chars.filter((char) => char !== '?')))
     if (chars.length === uniqueChars.length) {
       return chars.join('')
     }
@@ -54,7 +54,9 @@ export const part1 = (rawInput: string): any => {
 
 export const part2 = (rawInput: string): any => {
   const input = parseInput(rawInput)
-  return
+  const barcode = input.join('')
+  const instruction = findInstructionForBarcode(barcode)
+  return instruction.length
 }
 
 export const exampleInputPart1 = `rgbrgbrgbr
@@ -63,4 +65,17 @@ o??v???y
 ??bg?v??
 ??b?????
 ???`
-export const exampleInputPart2 = ``
+export const exampleInputPart2 = `rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r`

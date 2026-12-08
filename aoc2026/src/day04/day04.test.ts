@@ -1,7 +1,7 @@
 import * as fs from 'fs'
-import { exampleInputPart1, exampleInputPart2, part1, part2, findInstructionForBarcode } from './solution'
+import { exampleInputPart1, exampleInputPart2, findInstructionForBarcode, parseInput, part1, part2 } from './solution'
 
-const input = fs.readFileSync(`${__dirname}/input.txt`, 'utf-8');
+const input = fs.readFileSync(`${__dirname}/input.txt`, 'utf-8')
 
 describe('Day04 tests', () => {
   describe('findInstructionForBarcode', () => {
@@ -59,10 +59,16 @@ describe('Day04 tests', () => {
       })
     })
   })
-  describe.skip('part2', () => {
+  describe('part2', () => {
+    describe('one single barcode', () => {
+      it('should be rrovbrgogryybvro', () => {
+        const fullBarCode = parseInput(exampleInputPart2).join('')
+        expect(findInstructionForBarcode(fullBarCode)).toBe('rrovbrgogryybvro')
+      })
+    })
     describe('example input', () => {
       it('part2 should be...', () => {
-        expect(part2(exampleInputPart2)).toBe(null)
+        expect(part2(exampleInputPart2)).toBe(16)
       })
     })
     describe.skip('real input', () => {

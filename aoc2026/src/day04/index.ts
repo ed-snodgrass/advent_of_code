@@ -8,12 +8,7 @@ run({
   part1: {
     tests: [
       {
-        input: `rgbrgbrgbr
-?rv
-o??v???y
-??bg?v??
-??b?????
-???`,
+        input: exampleInputPart1,
         expected: 16,
       },
     ],
@@ -21,10 +16,10 @@ o??v???y
   },
   part2: {
     tests: [
-      // {
-      //   input: ``,
-      //   expected: "",
-      // },
+      {
+        input: exampleInputPart2,
+        expected: 16,
+      },
     ],
     solution: part2,
   },
