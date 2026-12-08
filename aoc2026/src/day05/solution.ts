@@ -1,12 +1,27 @@
 
 export const parseInput = (rawInput: string): any => {
-  const lines = rawInput.trim().split('][').map(button => button.replace(/[\[\]]/g, ''))
-
-  return lines
+  return rawInput
+    .trim()
+    .replaceAll(' ', '')
+    .split('][')
+    .map((button) => button.replace(/[\[\]]/g, ''))
 }
 
+export const createAllPossibleCombos = (buttons: string[]): string[][] => {
+  const combos: [string, string, string][] = []
 
-export const calculateButtonPresses = (...buttons: [string, ...string[]]) => {
+  for (let i = 0; i < buttons.length; i++) {
+    for (let j = 0; j < buttons.length; j++) {
+      for (let k = 0; k < buttons.length; k++) {
+        combos.push([buttons[i], buttons[j], buttons[k]])
+      }
+    }
+  }
+  // console.log(combos)
+  return combos
+}
+
+export const calculateButtonPresses = (buttons: string[]) => {
   let result = 0
   buttons.forEach((button) => {
     if (/^\d+$/.test(button)) {
@@ -25,7 +40,7 @@ export const calculateButtonPresses = (...buttons: [string, ...string[]]) => {
     } else if (button.includes('->')) {
       //[A->B]
       const [A, B] = button.split('->')
-      result = +`${result}`.replace(new RegExp(A, 'g'), B)
+      result = +`${result}`.replaceAll(A, B)
     } else if (button === 'oct') {
       //[oct]
       result = +`${result.toString(8)}`
@@ -39,13 +54,24 @@ export const calculateButtonPresses = (...buttons: [string, ...string[]]) => {
       }
     }
   })
+  // console.log(`Buttons: ${buttons} => ${result}`)
   return result
 }
 
 
 export const part1 = (rawInput: string): any => {
   const input = parseInput(rawInput)
-  return
+  const combos = createAllPossibleCombos(input)
+  const results:  number[] = []
+  combos.forEach((combo: string[]) => {
+    results.push(calculateButtonPresses(combo))
+  })
+  const uniqueResults = Array.from(new Set(results))
+  // console.log(uniqueResults.sort((a, b) => a - b))
+  return uniqueResults.reduce((acc, value) => {
+    return acc + value
+  }, 0)
+
 }
 
 export const part2 = (rawInput: string): any => {
@@ -54,4 +80,3 @@ export const part2 = (rawInput: string): any => {
 }
 
 export const exampleInputPart1 = `[9][*9][/2][1->9][oct][bksp]`
-export const exampleInputPart2 = ``
