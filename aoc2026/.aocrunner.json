@@ -68,13 +68,13 @@
         "attempts": [
           "0"
         ],
-        "time": 0.421833
+        "time": 0.825
       },
       "part2": {
-        "solved": false,
-        "result": null,
+        "solved": true,
+        "result": "40190719",
         "attempts": [],
-        "time": null
+        "time": 1052.967041
       }
     },
     {

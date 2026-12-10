@@ -1,4 +1,3 @@
-
 export const parseInput = (rawInput: string): any => {
   return rawInput
     .trim()
@@ -7,7 +6,7 @@ export const parseInput = (rawInput: string): any => {
     .map((button) => button.replace(/[\[\]]/g, ''))
 }
 
-export const createAllPossibleCombos = (buttons: string[]): string[][] => {
+export const createAllPossibleCombosAtLengthThree = (buttons: string[]): string[][] => {
   const combos: [string, string, string][] = []
 
   for (let i = 0; i < buttons.length; i++) {
@@ -58,25 +57,57 @@ export const calculateButtonPresses = (buttons: string[]) => {
   return result
 }
 
-
 export const part1 = (rawInput: string): any => {
   const input = parseInput(rawInput)
-  const combos = createAllPossibleCombos(input)
-  const results:  number[] = []
+  const combos = createAllPossibleCombosAtLengthThree(input)
+  const results: number[] = []
   combos.forEach((combo: string[]) => {
     results.push(calculateButtonPresses(combo))
   })
   const uniqueResults = Array.from(new Set(results))
+  console.log(uniqueResults)
   // console.log(uniqueResults.sort((a, b) => a - b))
   return uniqueResults.reduce((acc, value) => {
     return acc + value
   }, 0)
-
 }
 
 export const part2 = (rawInput: string): any => {
-  const input = parseInput(rawInput)
-  return
+  const input: string[] = parseInput(rawInput)
+  const combos = input.map((button) => [button])
+  const results = new Map<string, number>()
+  let routesToCheck: string[] = []
+
+  combos.forEach((combo: string[]) => {
+    const valueForPresses = calculateButtonPresses(combo)
+    if (valueForPresses && !Array.from(results.values()).includes(valueForPresses)) {
+      const key = combo.join('|')
+      results.set(key, valueForPresses)
+      routesToCheck.push(key)
+    }
+  })
+
+  do {
+    const newRoutes: string[] = []
+    routesToCheck.forEach(key => {
+      input.forEach(button => {
+        const newKey = `${key}|${button}`
+        const valueForPresses = calculateButtonPresses(newKey.split('|'))
+        if (valueForPresses && !Array.from(results.values()).includes(valueForPresses) && valueForPresses.toString().length <= 4) {
+          newRoutes.push(newKey)
+          results.set(newKey, valueForPresses)
+        }
+      })
+    })
+
+    routesToCheck = newRoutes
+  } while (routesToCheck.length)
+
+
+  return Array.from(results.values()).reduce((acc, value) => {
+  // return Array.from(new Set(results.values())).reduce((acc, value) => {
+    return acc + value
+  }, 0)
 }
 
-export const exampleInputPart1 = `[9][*9][/2][1->9][oct][bksp]`
+export const exampleInputPart1 = `[9] [*9] [/2] [1->9] [oct] [bksp]`

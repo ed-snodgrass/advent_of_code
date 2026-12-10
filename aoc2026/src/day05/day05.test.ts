@@ -75,15 +75,15 @@ describe('Day05 tests', () => {
       })
     })
   })
-  describe.skip('part2', () => {
+  describe('part2', () => {
     describe('example input', () => {
       it('part2 should be...', () => {
-        expect(part2(exampleInputPart1)).toBe(null)
+        expect(part2(exampleInputPart1)).toBe(35332647)
       })
     })
-    describe.skip('real input', () => {
+    describe('real input', () => {
       it('part2 should be...', () => {
-        expect(part2(input)).toBe(null)
+        expect(part2(input)).toBe(40190719)
       })
     })
   })
