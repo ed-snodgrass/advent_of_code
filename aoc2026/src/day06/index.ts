@@ -8,8 +8,8 @@ run({
   part1: {
     tests: [
       {
-        input: ``,
-        expected: "",
+        input: exampleInputPart1,
+        expected: 6,
       },
     ],
     solution: part1,
@@ -17,7 +17,7 @@ run({
   part2: {
     tests: [
       // {
-      //   input: ``,
+      //   input: exampleInputPart2,
       //   expected: "",
       // },
     ],
